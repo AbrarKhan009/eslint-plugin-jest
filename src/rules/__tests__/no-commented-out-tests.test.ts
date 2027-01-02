@@ -153,6 +153,26 @@ ruleTester.run('no-commented-out-tests', rule, {
       errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
     },
     {
+      code: '// it ("foo", () => {})',
+      errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
+    },
+    {
+      code: '// describe (MyClass.name, () => {',
+      errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
+    },
+    {
+      code: '// it.skip (MyClass.name, () => {',
+      errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
+    },
+    {
+      code: '// it.only ("no callback")',
+      errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
+    },
+    {
+      code: '// test.each ([1, 2])("x", () => {})',
+      errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
+    },
+    {
       code: '// test.skip (`foo ${bar}`, function () {})',
       errors: [{ messageId: 'commentedTests', column: 1, line: 1 }],
     },
