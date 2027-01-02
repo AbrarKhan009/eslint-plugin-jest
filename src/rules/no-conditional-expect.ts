@@ -9,7 +9,7 @@ import {
   type ParsedExpectFnCall,
   createRule,
   getAccessorValue,
-  getTestCallExpressionsFromDeclaredVariables,
+  getTestCallExpressionsUsingFunction,
   hasOnlyOneArgument,
   isFunction,
   isSupportedAccessor,
@@ -148,9 +148,8 @@ export default createRule({
       FunctionDeclaration(node) {
         inTestCaseBeforeFunction.push(inTestCase);
 
-        const declaredVariables = context.sourceCode.getDeclaredVariables(node);
-        const testCallExpressions = getTestCallExpressionsFromDeclaredVariables(
-          declaredVariables,
+        const testCallExpressions = getTestCallExpressionsUsingFunction(
+          node,
           context,
         );
 

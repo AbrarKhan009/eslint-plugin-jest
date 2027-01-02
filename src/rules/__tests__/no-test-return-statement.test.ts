@@ -33,6 +33,12 @@ ruleTester.run('no-test-return-statement', rule, {
       it("one", () => expect(1).toBe(1));
       function myHelper() {}
     `,
+    dedent`
+      function itBehavesLike(name) {
+        it(name, () => {});
+        return name;
+      }
+    `,
   ],
   invalid: [
     {

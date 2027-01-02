@@ -1,7 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils';
 import {
   createRule,
-  getTestCallExpressionsFromDeclaredVariables,
+  getTestCallExpressionsUsingFunction,
   isFunction,
   isTypeOfJestFnCall,
 } from './utils';
@@ -52,9 +52,8 @@ export default createRule({
         context.report({ messageId: 'noReturnValue', node: returnStmt });
       },
       FunctionDeclaration(node) {
-        const declaredVariables = context.sourceCode.getDeclaredVariables(node);
-        const testCallExpressions = getTestCallExpressionsFromDeclaredVariables(
-          declaredVariables,
+        const testCallExpressions = getTestCallExpressionsUsingFunction(
+          node,
           context,
         );
 

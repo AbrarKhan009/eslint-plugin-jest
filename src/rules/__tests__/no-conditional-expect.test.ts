@@ -43,6 +43,14 @@ ruleTester.run('common tests', rule, {
 
       const helper = value => value && expect(value).toBe(1);
     `,
+    dedent`
+      function itBehavesLike(name, value) {
+        if (value) {
+          expect(value).toBe(1);
+        }
+        it(name, () => {});
+      }
+    `,
   ],
   invalid: [
     {
