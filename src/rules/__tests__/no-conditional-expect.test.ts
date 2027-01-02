@@ -646,7 +646,7 @@ ruleTester.run('catch conditions', rule, {
   ],
 });
 
-ruleTester.run('asymmetric matchers', rule, {
+ruleTester.run('static expects', rule, {
   valid: [
     dedent`
       it('foo', () => {
@@ -684,6 +684,24 @@ ruleTester.run('asymmetric matchers', rule, {
     dedent`
       it('foo', async () => {
         await save(expect.anything()).catch(() => expect.anything());
+      });
+    `,
+    dedent`
+      it('foo', () => {
+        if (!hasToBeFoo) {
+          expect.extend({ toBeFoo });
+        }
+
+        expect('foo').toBeFoo();
+      });
+    `,
+    dedent`
+      it('foo', () => {
+        if (isSoft) {
+          expect.setState({ suppressedErrors: [] });
+        }
+
+        expect(1).toBe(1);
       });
     `,
   ],

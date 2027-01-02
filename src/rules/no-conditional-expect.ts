@@ -114,10 +114,10 @@ const isInPromiseCatch = (
 };
 
 /**
- * Checks if the given `expect` call is an asymmetric matcher, such as
- * `expect.any(String)`, which is a value rather than an assertion
+ * Checks if the given call is a static method of `expect` which does not assert
+ * anything, such as `expect.any(String)` or `expect.extend({})`
  */
-const isAsymmetricMatcher = ({ head, members }: ParsedExpectFnCall): boolean =>
+const isStaticExpect = ({ head, members }: ParsedExpectFnCall): boolean =>
   head.node.parent.type === AST_NODE_TYPES.MemberExpression &&
   !['assertions', 'hasAssertions'].includes(getAccessorValue(members[0]));
 
@@ -169,7 +169,7 @@ export default createRule({
 
         if (
           jestFnCall?.type === 'expect' &&
-          !isAsymmetricMatcher(jestFnCall) &&
+          !isStaticExpect(jestFnCall) &&
           ((inTestCase && conditionalDepth > 0) ||
             isInPromiseCatch(node, context))
         ) {
