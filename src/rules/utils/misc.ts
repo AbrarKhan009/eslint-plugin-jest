@@ -136,19 +136,22 @@ export const isFunction = (node: TSESTree.Node): node is FunctionExpression =>
   node.type === AST_NODE_TYPES.FunctionExpression ||
   node.type === AST_NODE_TYPES.ArrowFunctionExpression;
 
-export const getTestCallExpressionsFromDeclaredVariables = (
-  declaredVariables: readonly TSESLint.Scope.Variable[],
+export const getTestCallExpressionsUsingFunction = (
+  node: TSESTree.FunctionDeclaration,
   context: TSESLint.RuleContext<string, unknown[]>,
 ): TSESTree.CallExpression[] => {
-  return declaredVariables.flatMap(({ references }) =>
-    references
-      .map(({ identifier }) => identifier.parent)
-      .filter(
-        (node): node is TSESTree.CallExpression =>
-          node.type === AST_NODE_TYPES.CallExpression &&
-          isTypeOfJestFnCall(node, context, ['test']),
-      ),
-  );
+  return context.sourceCode
+    .getDeclaredVariables(node)
+    .filter(({ defs }) => defs.some(def => def.type === 'FunctionName'))
+    .flatMap(({ references }) =>
+      references
+        .map(({ identifier }) => identifier.parent)
+        .filter(
+          (node): node is TSESTree.CallExpression =>
+            node.type === AST_NODE_TYPES.CallExpression &&
+            isTypeOfJestFnCall(node, context, ['test']),
+        ),
+    );
 };
 
 export const findTopMostCallExpression = (

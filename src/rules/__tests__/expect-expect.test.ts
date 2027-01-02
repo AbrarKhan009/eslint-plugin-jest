@@ -203,6 +203,40 @@ ruleTester.run('expect-expect', rule, {
         },
       ],
     },
+    {
+      code: dedent`
+        function itBehavesLike(name) {
+          it('works', () => { expect(1).toBe(1); });
+          it(name, () => {});
+        }
+      `,
+      errors: [
+        {
+          messageId: 'noAssertions',
+          line: 3,
+          column: 3,
+          endLine: 3,
+          endColumn: 5,
+        },
+      ],
+    },
+    {
+      code: dedent`
+        function itBehavesLike(name) {
+          it(name, () => {});
+          it('works', () => { expect(1).toBe(1); });
+        }
+      `,
+      errors: [
+        {
+          messageId: 'noAssertions',
+          line: 2,
+          column: 3,
+          endLine: 2,
+          endColumn: 5,
+        },
+      ],
+    },
   ],
 });
 

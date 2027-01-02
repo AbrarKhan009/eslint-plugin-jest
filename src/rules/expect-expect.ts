@@ -7,7 +7,7 @@ import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils';
 import {
   createRule,
   getNodeName,
-  getTestCallExpressionsFromDeclaredVariables,
+  getTestCallExpressionsUsingFunction,
   isSupportedAccessor,
   isTypeOfJestFnCall,
 } from './utils';
@@ -92,13 +92,10 @@ export default createRule<
             : -1;
 
         if (node.type === AST_NODE_TYPES.FunctionDeclaration) {
-          const declaredVariables =
-            context.sourceCode.getDeclaredVariables(node);
-          const testCallExpressions =
-            getTestCallExpressionsFromDeclaredVariables(
-              declaredVariables,
-              context,
-            );
+          const testCallExpressions = getTestCallExpressionsUsingFunction(
+            node,
+            context,
+          );
 
           checkCallExpressionUsed(testCallExpressions);
         }
